@@ -1395,12 +1395,14 @@ input[aria-invalid="true"] {
 }
 
 .work-page {
+  --work-gutter: clamp(18px, 4vw, 48px);
   max-width: 980px;
   margin: auto;
-  padding: clamp(32px, 5vw, 72px) clamp(18px, 4vw, 48px) 80px;
+  padding: clamp(32px, 5vw, 72px) var(--work-gutter) 80px;
   overflow-wrap: anywhere;
 }
-.work-page h1 {
+.work-page > h1,
+.work-heading > h1 {
   font-size: clamp(32px, 5vw, 56px);
   margin: 18px 0;
 }
@@ -1516,11 +1518,20 @@ input[aria-invalid="true"] {
 .edit-tools button {
   font-size: 13px;
 }
-.editor-preview {
-  min-width: 0;
+.editor-sheet:has(> .editor-preview) {
+  margin-inline: calc(-1 * var(--work-gutter));
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  grid-template-columns: minmax(0, 1fr);
 }
-.editor-preview h2 {
-  font-size: clamp(25px, 4vw, 36px);
+.editor-sheet:has(> .editor-preview) > :not(.editor-preview) {
+  margin-inline: var(--work-gutter);
+}
+.editor-preview {
+  width: 100%;
+  min-width: 0;
+  padding-block: 0;
 }
 .editor-bottom {
   border-top: 1px solid var(--line);

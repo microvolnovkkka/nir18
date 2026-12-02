@@ -1,3 +1,4 @@
+import { ArticleHeading } from "./ArticleHeading";
 import {
   useLayoutEffect,
   useEffect,
@@ -326,14 +327,13 @@ function Article({ id, session }: { id: string; session?: Session | null }) {
     data && (
       <article className="article">
         <a href="/#materials">← Все исследования</a>
-        <p className="eyebrow">{data.direction.name}</p>
-        <h1>{data.title}</h1>
-        <p className="byline">
-          {data.author.display_name} · Обновлено {date(data.updated_at)}
-        </p>
-        <p className="subtopic topic-meta">
-          Подтема · {topicLabel(data.subtopic.name)}
-        </p>
+        <ArticleHeading
+          title={data.title}
+          direction={data.direction.name}
+          subtopic={data.subtopic.name}
+          author={data.author.display_name}
+          updatedAt={data.updated_at}
+        />
         {session?.user.id === data.author.id && (
           <div className="author-actions">
             <a href={`/workspace/publications/${id}/edit`}>Редактировать</a>

@@ -1,3 +1,4 @@
+import { ArticleHeading } from "./ArticleHeading";
 import { BotChat, type EditorTab } from "./BotChat";
 import { revealTextRange } from "./revealTextRange";
 import { useEffect, useRef, useState } from "react";
@@ -14,7 +15,6 @@ import {
   date,
   ErrorNotice,
   openAfterWrite,
-  topicLabel,
   useData,
 } from "./shared";
 import { Markdown } from "./Markdown";
@@ -407,18 +407,14 @@ export function Editor({
           </button>
         </div>
         {tab === "preview" ? (
-          <article className="editor-preview">
-            <p className="eyebrow">{dirName}</p>
-            <h2>{title || "Без заголовка"}</h2>
-            {subName && (
-              <p className="topic-meta">Подтема · {topicLabel(subName)}</p>
-            )}
-            <p className="byline">
-              {session.user.display_name} ·{" "}
-              {initial
-                ? "Обновлено " + date(initial.updated_at)
-                : "Дата будет назначена при публикации"}
-            </p>
+          <article className="article editor-preview">
+            <ArticleHeading
+              title={title || "Без заголовка"}
+              direction={dirName}
+              subtopic={subName}
+              author={session.user.display_name}
+              updatedAt={initial?.updated_at}
+            />
             {body ? (
               <Markdown text={body} />
             ) : (
